@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أدوات الفيديو والصور</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#1d2430;--mut:#6b7280;--acc:#0f766e;--acc2:#0b5a54;--line:#e5e1d8;--bad:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.6}
+header{padding:20px 16px 8px;max-width:1000px;margin:auto}
+h1{margin:0;font-size:1.5rem}
+header p{margin:4px 0 0;color:var(--mut);font-size:.95rem}
+main{max-width:1000px;margin:auto;padding:8px 16px 48px;display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{margin:0 0 10px;font-size:1.05rem}
+#drop{border:2px dashed #b9b3a4;border-radius:12px;padding:26px 12px;text-align:center;cursor:pointer;background:#faf8f3}
+#drop.over{border-color:var(--acc);background:#e8f4f2}
+#drop small{display:block;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+label{display:block;font-size:.9rem;margin-bottom:4px}
+.f{display:flex;flex-direction:column}
+input[type=text],input[type=number],select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+input[type=range]{width:100%}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.val{color:var(--mut);font-size:.85rem;min-width:3.2em;direction:ltr;display:inline-block}
+button{font:inherit;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--acc);color:#fff;min-height:44px}
+button:hover{background:var(--acc2)}
+button.sec{background:#e9e5da;color:var(--ink)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.sw{display:flex;align-items:center;gap:8px;min-height:36px}
+.sw input{width:18px;height:18px}
+#list{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px}
+.item .th{width:64px;height:64px;border-radius:8px;background:#ddd;object-fit:cover}
+.item .nm{font-size:.92rem;word-break:break-all}
+.item .st{font-size:.82rem;color:var(--mut)}
+.bar{height:6px;background:#eee;border-radius:4px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:var(--acc)}
+.item a,.item button.x{font-size:.85rem;padding:6px 10px;min-height:34px;border-radius:8px;text-decoration:none;display:inline-block}
+.item a{background:var(--acc);color:#fff}
+.err{color:var(--bad)}
+#prev{width:100%;max-height:300px;background:#111;border-radius:10px;display:block;margin:0 auto}
+.note{font-size:.85rem;color:var(--mut)}
+.tabs{display:flex;gap:8px}
+.tabs button{background:#e9e5da;color:var(--ink)}
+.tabs button.on{background:var(--acc);color:#fff}
+</style>
+</head>
+<body>
+<header>
+<h1>أدوات الفيديو والصور</h1>
+<p>كل المعالجة تتم داخل متصفحك. الملفات ما ترفع لأي سيرفر، وبدون خدمات مدفوعة.</p>
+</header>
+<main>
+<section class="card">
+<div id="drop" tabindex="0" role="button">اسحب الصور والفيديوهات هنا أو اضغط للاختيار<small>يمكنك اختيار عدة ملفات دفعة واحدة</small></div>
+<input id="file" type="file" accept="image/*,video/*" multiple hidden>
+</section>
+
+<section class="card">
+<h2>الإعدادات</h2>
+<div class="grid">
+<div class="f"><label>ضغط الجودة (للصور)</label><div class="row"><input id="q" type="range" min="10" max="100" value="80"><span class="val" id="qv">80%</span></div></div>
+<div class="f"><label>أقصى عرض بالبكسل (0 = بدون تغيير)</label><input id="mw" type="number" min="0" max="8000" value="0"></div>
+<div class="f"><label>صيغة الصور الناتجة</label><select id="ifmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
+<div class="f"><label>صيغة الفيديو الناتجة</label><select id="vfmt"></select></div>
+<div class="f"><label>جودة الفيديو (معدل البت)</label><select id="vbr"><option value="800000">منخفض - أصغر حجم</option><option value="2000000" selected>متوسط</option><option value="5000000">عالي</option></select></div>
+<div class="f"><label>السطوع</label><div class="row"><input id="br" type="range" min="0" max="200" value="100"><span class="val" id="brv">100%</span></div></div>
+<div class="f"><label>التباين</label><div class="row"><input id="ct" type="range" min="0" max="200" value="100"><span class="val" id="ctv">100%</span></div></div>
+</div>
+<hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+<div class="sw"><input id="wmOn" type="checkbox"><label for="wmOn" style="margin:0">إضافة علامة مائية</label></div>
+<div class="grid" id="wmBox">
+<div class="f"><label>نص العلامة</label><input id="wmText" type="text" value="مكتب أبو سام"></div>
+<div class="f"><label>أو شعار (صورة)</label><input id="wmImg" type="file" accept="image/*"></div>
+<div class="f"><label>الموضع</label><select id="wmPos"><option value="br">أسفل اليمين</option><option value="bl">أسفل اليسار</option><option value="tr">أعلى اليمين</option><option value="tl">أعلى اليسار</option><option value="c">وسط</option></select></div>
+<div class="f"><label>الحجم (% من العرض)</label><div class="row"><input id="wmSize" type="range" min="5" max="60" value="25"><span class="val" id="wmSizev">25%</span></div></div>
+<div class="f"><label>الشفافية</label><div class="row"><input id="wmOp" type="range" min="10" max="100" value="70"><span class="val" id="wmOpv">70%</span></div></div>
+</div>
+</section>
+
+<section class="card">
+<h2>معاينة الإعدادات</h2>
+<canvas id="prev" width="640" height="360"></canvas>
+<p class="note">المعاينة على أول ملف في القائمة.</p>
+</section>
+
+<section class="card">
+<h2>القائمة <span id="cnt" class="note"></span></h2>
+<div id="list"></div>
+<div class="row" style="margin-top:12px">
+<button id="go" disabled>معالجة الكل</button>
+<button id="zip" class="sec" disabled>تحميل الكل (ZIP)</button>
+<button id="clr" class="sec" disabled>مسح القائمة</button>
+</div>
+<p class="note">الفيديو يُعالج بسرعة التشغيل الفعلية (فيديو مدته دقيقة يحتاج حوالي دقيقة)، فأبقِ هذه الصفحة مفتوحة. ملاحظة: تحويل الفيديو يدعم الصيغ التي يسمح بها متصفحك، وChrome يدعم WebM وغالبا MP4.</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let items=[];let wmLogo=null;let busy=false;
+const filterOK=(()=>{try{const c=document.createElement('canvas').getContext('2d');c.filter='brightness(50%)';return c.filter==='brightness(50%)'}catch(e){return false}})();
+// video formats
+(function(){const o=[['video/mp4;codecs=avc1,mp4a.40.2','MP4','mp4'],['video/mp4','MP4','mp4'],['video/webm;codecs=vp9,opus','WebM','webm'],['video/webm;codecs=vp8,opus','WebM','webm'],['video/webm','WebM','webm']];const seen={};const s=$('vfmt');
+ if(!window.MediaRecorder){s.innerHTML='<option value="">غير مدعوم في هذا المتصفح</option>';return}
+ o.forEach(([m,l,e])=>{if(!seen[e]&&MediaRecorder.isTypeSupported(m)){seen[e]=1;const p=document.createElement('option');p.value=m;p.dataset.ext=e;p.textContent=l;s.appendChild(p)}});
+ if(!s.options.length)s.innerHTML='<option value="">غير مدعوم</option>'})();
+[['q','qv','%'],['br','brv','%'],['ct','ctv','%'],['wmSize','wmSizev','%'],['wmOp','wmOpv','%']].forEach(([a,b,u])=>$(a).addEventListener('input',()=>{$(b).textContent=$(a).value+u;drawPrev()}));
+['mw','ifmt','wmText','wmPos','wmOn'].forEach(i=>$(i).addEventListener('input',drawPrev));
+$('wmImg').addEventListener('change',e=>{const f=e.target.files[0];if(!f){wmLogo=null;drawPrev();return}const im=new Image();im.onload=()=>{wmLogo=im;drawPrev()};im.src=URL.createObjectURL(f)});
+const drop=$('drop');
+drop.onclick=()=>$('file').click();
+drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')$('file').click()};
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
+drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');add(e.dataTransfer.files)};
+$('file').onchange=e=>{add(e.target.files);e.target.value=''};
+function add(fl){[...fl].forEach(f=>{const t=f.type.startsWith('video')?'video':f.type.startsWith('image')?'image':null;if(!t)return;items.push({id:Math.random().toString(36).slice(2),file:f,type:t,url:URL.createObjectURL(f),state:'wait',p:0,out:null})});render();drawPrev()}
+function render(){const l=$('list');l.innerHTML='';items.forEach(it=>{const d=document.createElement('div');d.className='item';
+ const th=it.type==='image'?document.createElement('img'):document.createElement('video');th.className='th';th.src=it.url;if(it.type==='video'){th.muted=true;th.preload='metadata'}
+ const m=document.createElement('div');const sz=(it.file.size/1048576).toFixed(2);
+ let st=it.type==='image'?'صورة':'فيديو';st+=' - '+sz+' MB';
+ if(it.state==='run')st+=' - جاري المعالجة '+Math.round(it.p*100)+'%';
+ if(it.state==='done')st+=' - تم: '+(it.out.size/1048576).toFixed(2)+' MB';
+ m.innerHTML='<div class="nm"></div><div class="st'+(it.state==='err'?' err':'')+'"></div><div class="bar"><i style="width:'+Math.round(it.p*100)+'%"></i></div>';
+ m.firstChild.textContent=it.file.name;m.children[1].textContent=it.state==='err'?'خطأ: '+it.msg:st;
+ const a=document.createElement('div');
+ if(it.state==='done'){const k=document.createElement('a');k.href=it.out.url;k.download=it.out.name;k.textContent='تحميل';a.appendChild(k)}
+ else{const x=document.createElement('button');x.className='x sec';x.textContent='حذف';x.disabled=busy;x.onclick=()=>{items=items.filter(z=>z!==it);render();drawPrev()};a.appendChild(x)}
+ d.append(th,m,a);l.appendChild(d)});
+ $('cnt').textContent=items.length?'('+items.length+')':'';
+ $('go').disabled=busy||!items.some(i=>i.state!=='done');$('clr').disabled=busy||!items.length;$('zip').disabled=!items.some(i=>i.state==='done')}
+function fit(w,h){const mw=+$('mw').value;if(mw>0&&w>mw){h=Math.round(h*mw/w);w=mw}return[w&~1||2,h&~1||2]}
+function wmDraw(c,w,h){if(!$('wmOn').checked)return;const pos=$('wmPos').value,op=$('wmOp').value/100,sz=$('wmSize').value/100*w,pad=Math.round(w*.02);
+ c.save();c.globalAlpha=op;c.filter='none';let bw,bh,draw;
+ if(wmLogo){bw=sz;bh=sz*wmLogo.height/wmLogo.width;draw=(x,y)=>c.drawImage(wmLogo,x,y,bw,bh)}
+ else{const t=$('wmText').value;if(!t){c.restore();return}const fs=Math.max(12,sz/Math.max(4,t.length)*2);c.font='bold '+fs+'px "Segoe UI",Tahoma,Arial,sans-serif';bw=c.measureText(t).width;bh=fs*1.2;
+  draw=(x,y)=>{c.textBaseline='top';c.fillStyle='#fff';c.strokeStyle='rgba(0,0,0,.6)';c.lineWidth=Math.max(2,fs/10);c.strokeText(t,x,y);c.fillText(t,x,y)}}
+ const x=pos.includes('l')?pad:pos.includes('r')?w-bw-pad:(w-bw)/2,y=pos.startsWith('t')?pad:pos.startsWith('b')?h-bh-pad:(h-bh)/2;
+ draw(x,y);c.restore()}
+function bc(c,w,h,src){const b=$('br').value,k=$('ct').value;
+ if(filterOK){c.filter='brightness('+b+'%) contrast('+k+'%)';c.drawImage(src,0,0,w,h);c.filter='none'}
+ else{c.drawImage(src,0,0,w,h);if(b!=100||k!=100){const d=c.getImageData(0,0,w,h),p=d.data,bf=b/100,cf=k/100;for(let i=0;i<p.length;i+=4){for(let j=0;j<3;j++){let v=p[i+j]*bf;v=(v-128)*cf+128;p[i+j]=v<0?0:v>255?255:v}}c.putImageData(d,0,0)}}}
+function drawPrev(){const cv=$('prev'),c=cv.getContext('2d');const it=items[0];c.clearRect(0,0,cv.width,cv.height);c.fillStyle='#111';c.fillRect(0,0,cv.width,cv.height);if(!it)return;
+ const go=el=>{const sw=el.naturalWidth||el.videoWidth,sh=el.naturalHeight||el.videoHeight;if(!sw)return;const r=Math.min(cv.width/sw,cv.height/sh),w=Math.round(sw*r),h=Math.round(sh*r);cv.width=w;cv.height=h;bc(c,w,h,el);wmDraw(c,w,h)};
+ if(it.type==='image'){if(it.el&&it.el.complete)go(it.el);else{const im=new Image();im.onload=()=>{it.el=im;go(im)};im.src=it.url}}
+ else{if(it.el)go(it.el);else{const v=document.createElement('video');v.muted=true;v.preload='auto';v.onloadeddata=()=>{v.currentTime=Math.min(.5,v.duration/2||0)};v.onseeked=()=>{it.el=v;go(v)};v.src=it.url}}}
+const ext=m=>m==='image/jpeg'?'jpg':m==='image/png'?'png':'webp';
+const base=n=>n.replace(/\.[^.]+$/,'');
+async function doImage(it){const im=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>j(new Error('تعذر قراءة الصورة'));i.src=it.url});
+ const[w,h]=[im.naturalWidth,im.naturalHeight].length?(()=>{const mw=+$('mw').value;let w=im.naturalWidth,h=im.naturalHeight;if(mw>0&&w>mw){h=Math.round(h*mw/w);w=mw}return[w,h]})():[0,0];
+ const cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');const mt=$('ifmt').value;
+ if(mt==='image/jpeg'){c.fillStyle='#fff';c.fillRect(0,0,w,h)}
+ bc(c,w,h,im);wmDraw(c,w,h);
+ const blob=await new Promise(r=>cv.toBlob(r,mt,$('q').value/100));if(!blob)throw new Error('الصيغة غير مدعومة');
+ it.p=1;return{blob,name:base(it.file.name)+'.'+(blob.type==='image/png'?'png':blob.type==='image/webp'?'webp':'jpg')}}
+async function doVideo(it){const mt=$('vfmt').value;if(!mt)throw new Error('المتصفح لا يدعم ترميز الفيديو');
+ const v=document.createElement('video');v.src=it.url;v.playsInline=true;v.preload='auto';v.muted=false;v.volume=1;
+ await new Promise((r,j)=>{v.onloadedmetadata=r;v.onerror=()=>j(new Error('تعذر قراءة الفيديو'))});
+ const[w,h]=fit(v.videoWidth,v.videoHeight);const cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');
+ const stream=cv.captureStream(30);let actx=null;
+ try{if(v.captureStream||v.mozCaptureStream){const vs=(v.captureStream||v.mozCaptureStream).call(v);vs.getAudioTracks().forEach(t=>stream.addTrack(t))}}catch(e){}
+ const rec=new MediaRecorder(stream,{mimeType:mt,videoBitsPerSecond:+$('vbr').value});const ch=[];rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
+ const done=new Promise(r=>rec.onstop=r);let stop=false;
+ const dur=v.duration;
+ const tick=()=>{if(stop)return;bc(c,w,h,v);wmDraw(c,w,h);it.p=dur?Math.min(.99,v.currentTime/dur):0;if(performance.now()-(tick.l||0)>400){tick.l=performance.now();render()}
+  if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(tick);else requestAnimationFrame(tick)};
+ v.onended=()=>{stop=true;setTimeout(()=>rec.stop(),200)};
+ rec.start(500);await v.play();tick();await done;
+ const blob=new Blob(ch,{type:mt.split(';')[0]});const e=mt.startsWith('video/mp4')?'mp4':'webm';it.p=1;return{blob,name:base(it.file.name)+'.'+e}}
+$('go').onclick=async()=>{busy=true;render();
+ for(const it of items){if(it.state==='done')continue;it.state='run';it.p=0;render();
+  try{const r=it.type==='image'?await doImage(it):await doVideo(it);it.out={url:URL.createObjectURL(r.blob),name:r.name,size:r.blob.size,blob:r.blob};it.state='done'}
+  catch(e){it.state='err';it.msg=e.message||String(e)}
+  render()}
+ busy=false;render()};
+$('clr').onclick=()=>{items=[];render();drawPrev()};
+// zip (store)
+const crcT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc=u=>{let c=~0;for(let i=0;i<u.length;i++)c=crcT[(c^u[i])&255]^(c>>>8);return~c>>>0};
+$('zip').onclick=async()=>{const enc=new TextEncoder(),parts=[],cen=[];let off=0;const names={};
+ for(const it of items){if(it.state!=='done')continue;let n=it.out.name;if(names[n]){const p=n.lastIndexOf('.');n=n.slice(0,p)+'-'+names[n]+n.slice(p);names[it.out.name]++}else names[n]=1;
+  const d=new Uint8Array(await it.out.blob.arrayBuffer()),nm=enc.encode(n),cr=crc(d);
+  const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint32(14,cr,true);lh.setUint32(18,d.length,true);lh.setUint32(22,d.length,true);lh.setUint16(26,nm.length,true);
+  parts.push(lh,nm,d);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint32(16,cr,true);ch.setUint32(20,d.length,true);ch.setUint32(24,d.length,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);cen.push(ch,nm);
+  off+=30+nm.length+d.length}
+ let cs=0;cen.forEach(x=>cs+=x.byteLength||x.length);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);const cnt=cen.length/2;e.setUint16(8,cnt,true);e.setUint16(10,cnt,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ const b=new Blob([...parts,...cen,e],{type:'application/zip'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='results.zip';a.click()};
+render();
+</script>
+</body>
+</html>
